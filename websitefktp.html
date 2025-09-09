@@ -1,0 +1,50 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FKTP DENKESYAH 02.04.03</title>
+    <link rel="stylesheet" href="./styles.css">
+    <link rel="icon" href="./images/favicon.ico" type="image/x-icon">
+    <style>
+        /* Fallback styles jika styles.css gagal dimuat */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+            <div style="text-align: center;">
+                <h2>Loading...</h2>
+                <div style="width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #2563eb; border-radius: 50%; animation: spin 1s linear infinite; margin: 20px auto;"></div>
+                <p>Jika loading terlalu lama, refresh halaman atau cek koneksi internet Anda.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Script dasar untuk memastikan website berfungsi meskipun script.js gagal dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            // Cek apakah script.js berhasil dimuat
+            if (typeof FKTPApp === 'undefined') {
+                document.getElementById('app').innerHTML = `
+                    <div style="padding: 20px; text-align: center;">
+                        <h1>FKTP DENKESYAH 02.04.03</h1>
+                        <p>Website sedang dalam maintenance atau terjadi error.</p>
+                        <p>Silakan coba beberapa saat lagi atau hubungi administrator.</p>
+                        <button onclick="location.reload()" style="margin-top: 20px; padding: 10px 20px; background-color: #2563eb; color: white; border: none; border-radius: 5px; cursor: pointer;">Refresh Halaman</button>
+                    </div>
+                `;
+            }
+        });
+    </script>
+    
+    <script src="./script.js"></script>
+</body>
+</html>
